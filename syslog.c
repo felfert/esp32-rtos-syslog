@@ -294,7 +294,11 @@ static void __init(const char* destination)
             syslogHost.addr = *(ip_addr_t*)he->h_addr;
         }
     }
+#if LWIP_IPV4 && LWIP_IPV6
+    syslogHost.dstaddr.sin_addr.s_addr = syslogHost.addr.u_addr.ip4;
+#else
     syslogHost.dstaddr.sin_addr.s_addr = syslogHost.addr.addr;
+#endif
     syslogHost.dstaddr.sin_family = AF_INET;
     syslogHost.dstaddr.sin_port = htons(syslogHost.port);
     syslogHost.sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
