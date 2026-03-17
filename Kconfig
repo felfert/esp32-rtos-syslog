@@ -1,0 +1,38 @@
+menu "syslog"
+
+    config USE_SYSLOG
+        bool "Enable remote syslog via UDP"
+        default y
+
+    config SYSLOG_HOST
+        string "Syslog destination"
+        default "loghost.fe.think"
+        help
+            The host name or IP of the syslog server.
+            If a non-standard port is required, specify it by appending it with a colon. E.g.:
+            192.168.1.1:515
+
+    config SYSLOG_MINHEAP
+        int "Minimum heap size in bytes"
+        default 8192
+        depends on USE_SYSLOG
+        help
+            If free heap space is less than this value, syslog will
+            discard messages until free space grows above this value again.
+
+    config SYSLOG_FILTER
+        int "Minimum severity for sending"
+        default 7
+        depends on USE_SYSLOG
+        help
+            A severity numerical higher than this will be dropped instead of being queued/send
+
+    config SYSLOG_SENDDATE
+        bool "Enable sending a timestamp"
+        default y
+        depends on USE_SYSLOG
+        help
+            If enabled, send a timestamp with every message (requires time synced via NTP and
+            the TZ environment variable correctly initialized.
+
+endmenu
